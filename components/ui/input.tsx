@@ -43,10 +43,12 @@ export const Input: React.FC<InputProps> = ({
   const [isFocused, setIsFocused] = useState(false);
   const labelAnim = useState(new Animated.Value(value ? 1 : 0))[0];
 
-  const contentBackground = useColor("contentBackground");
+  const normalBackgroundColor = useColor("background");
+  const backgroundColorFinal = backgroundColor || normalBackgroundColor;
   const textColor = useColor("text");
   const titleColor = useColor("title");
   const redColor = useColor("red");
+  const borderColor = useColor("borderColor");
 
   const handleFocus = () => {
     setIsFocused(true);
@@ -87,51 +89,48 @@ export const Input: React.FC<InputProps> = ({
     marginVertical: 0,
     backgroundColor: noBackgroundColor
       ? "undefined"
-      : backgroundColor || contentBackground,
-    textColor: "#fff",
+      : backgroundColor || backgroundColorFinal,
     zIndex: 2,
   };
 
   return (
-    <ThemedView className="flex-1 justify-center">
-      <ThemedView>
-        <Animated.Text style={labelStyle}>{title}</Animated.Text>
-        <TextInput
-          value={value}
-          onChangeText={onChangeText}
-          onFocus={handleFocus}
-          onBlur={handleBlur}
-          multiline={multiline}
-          style={[
-            {
-              width: "100%",
-              paddingTop: 20,
-              paddingHorizontal: 8,
-              borderRadius: 12,
-              borderWidth: 1,
-              borderColor: hasError ? redColor : contentBackground,
-              color: textColor,
-              fontSize: 16,
-              marginBottom: 16,
-            },
-            textInputStyle,
-          ]}
-          {...textInputProps}
-        />
-        {rightIcon && (
-          <Pressable
-            onPress={onRightIconPress}
-            style={{
-              position: "absolute",
-              right: 12,
-              top: 16,
-            }}
-            hitSlop={10}
-          >
-            <IconSymbol name={rightIcon as any} size={24} color={redColor} />
-          </Pressable>
-        )}
-      </ThemedView>
+    <ThemedView style={{ width: "100%" }}>
+      <Animated.Text style={labelStyle}>{title}</Animated.Text>
+      <TextInput
+        value={value}
+        onChangeText={onChangeText}
+        onFocus={handleFocus}
+        onBlur={handleBlur}
+        multiline={multiline}
+        style={[
+          {
+            width: "100%",
+            paddingTop: 20,
+            paddingHorizontal: 8,
+            borderRadius: 12,
+            borderWidth: 1,
+            borderColor: hasError ? redColor : borderColor,
+            color: textColor,
+            fontSize: 16,
+            marginBottom: 16,
+          },
+          textInputStyle,
+        ]}
+        {...textInputProps}
+      />
+      {rightIcon && (
+        <Pressable
+          onPress={onRightIconPress}
+          style={{
+            position: "absolute",
+            right: 12,
+            top: 16,
+          }}
+          hitSlop={10}
+        >
+          <IconSymbol name={rightIcon as any} size={24} color={redColor} />
+        </Pressable>
+      )}
     </ThemedView>
   );
 };

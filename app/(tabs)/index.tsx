@@ -14,17 +14,15 @@ export default function HomeScreen() {
         <ScrollView>
           <ThemedView style={{ padding: 16 }}>
             <Input
-              title="Флашкарт багцийн гарчиг"
+              title="Флашкарт багцийн гарчиг "
               value={title}
               onChangeText={setTitle}
               hasError={titleError}
-              noBackgroundColor
             />
             <Input
-              title="Флашкарт багцийн тайлбар"
+              title="Флашкарт багцийн тайлбар "
               value={description}
               onChangeText={setDescription}
-              noBackgroundColor
             />
           </ThemedView>
 
